@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Webpage</title>
+</head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<style>
+    .profile-pic {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 20px 0;
+  border: 3px solid #38bdf8;
+   box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+}
+    html {
+    scroll-behavior: smooth;
+}
+    h2 {
+    margin-top: 20px;
+    color: #facc15;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.dark-mode {
+  background-color: #020617;
+  color: white;
+}
+body {
+  transition: all 0.5s ease;
+}
+#typing {
+  font-size: 18px;
+  color: #38bdf8;
+  margin-top: 10px;
+}
+  .btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #38bdf8, #0ea5e9);
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+}
+.navbar {
+    background-color: #020617;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+}
+
+.navbar a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+@media (max-width: 600px) {
+    
+    .card {
+        width: 90%;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .navbar a {
+        display: block;
+        margin: 10px 0;
+    }
+
+}
+.navbar a:hover {
+    color: #38bdf8;
+}
+.btn:hover {
+    background-color: #0ea5e9;
+    transform: scale(1.05);
+}
+    h1 {
+        color: #38bdf8;
+    }
+
+    img {
+        border-radius: 50%;
+        margin-top: 20px;
+        width: 150px;
+    }
+.project {
+  background-color: #0f172a;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.project:hover {
+  background-color: #1e293b;
+  transform: scale(1.03);
+}
+    a {
+        color: #22c55e;
+        text-decoration: none;
+    }
+   .card {
+    background-color: #1e293b;
+    padding: 40px;
+    margin: 20px auto;
+    width: 80%;
+    min-height: 100vh;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+</style>
+<script>
+function toggleDarkMode() {
+  document.body.classList.toggle("dark-mode");
+
+  let btn = document.querySelector(".btn");
+
+  if (document.body.classList.contains("dark-mode")) {
+    btn.innerText = "Light Mode ☀️";
+  } else {
+    btn.innerText = "Dark Mode 🌙";
+  }
+}
+// Typing Effect
+const text = "Frontend Developer | UI Designer";
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 50);
+  }
+}
+window.onload = typeEffect;
+function revealOnScroll() {
+  let reveals = document.querySelectorAll(".reveal");
+
+  reveals.forEach((el) => {
+    let windowHeight = window.innerHeight;
+    let elementTop = el.getBoundingClientRect().top;
+    let elementVisible = 100;
+
+    if (elementTop < windowHeight - elementVisible) {
+      el.classList.add("active");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+
+</script>
+<body>
+
+    <h1>Welcome to My First Webpage</h1>
+    <button onclick="toggleDarkMode()" class="btn">Toggle Dark Mode</button>
+    <p>This is my first HTML page 🚀</p>
+    <image src="myphoto.jpg"  width="200">
+</body>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Home Section -->
+    <div class="card reveal" id="home">
+        <h1>I am [Your Name]</h1>
+        <p id="typing"></p>
+        <img src="myphoto.jpg" class="prfile-pic"
+    </div>
+
+    <!-- About Section -->
+    <div class="card reveal" id="about">
+        <h2>About Me</h2>
+        <p>I am a BCA student learning frontend development.</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="card reveal" id="contact">
+        <h2>Contact</h2>
+        <p>Email: your@email.com</p>
+        <a href="#" class="btn">Hire Me</a>
+    </div>
+    <div class="card reveal" id="projects">
+  <h2>My Projects</h2>
+
+  <div class="project">
+    <h3>Portfolio Website</h3>
+    <p>This is my personal portfolio built using HTML, CSS & JavaScript.</p>
+  </div>
+
+  <div class="project">
+    <h3>Landing Page</h3>
+    <p>A responsive landing page design with modern UI.</p>
+  </div>
+
+</div>
+
+</body>
